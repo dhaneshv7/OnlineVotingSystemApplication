@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vote</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-gray-50 flex flex-col items-center justify-center min-h-screen">
+<div class="bg-white p-10 rounded-lg shadow-lg w-full max-w-2xl">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">Cast Your Vote</h2>
+        <!-- Logout form corrected with CSRF token -->
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
+                Logout
+            </button>
+        </form>
+    </div>
+
+    <p class="text-gray-600 mb-8 text-center">Select one party from the list below and click "Submit Vote".</p>
+
+    <!-- Voting form corrected with CSRF token -->
+    <form th:action="@{/vote}" method="post" class="space-y-4">
+        <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+
+        <div th:each="party : ${parties}" class="party-selection">
+            <input type="radio" th:id="'party-' + ${party.id}" name="partyId" th:value="${party.id}" class="hidden peer" required>
+            <label th:for="'party-' + ${party.id}" th:text="${party.name}"
+                   class="party-label">
+            </label>
+        </div>
+
+        <div class="pt-6">
+            <button type="submit"
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Submit Vote
+            </button>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+

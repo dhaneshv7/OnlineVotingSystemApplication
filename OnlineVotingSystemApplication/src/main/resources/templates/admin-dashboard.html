@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<nav class="bg-slate-800 text-white p-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Admin Panel</h1>
+        <!-- THIS FORM HAS BEEN CORRECTED -->
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+<div class="container mx-auto mt-10 p-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Add New Party Section -->
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">Add New Party</h2>
+            <form th:action="@{/admin/party/add}" th:object="${newParty}" method="post" class="space-y-4">
+                <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">Party Name</label>
+                    <input type="text" id="name" th:field="*{name}" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md">
+                        Add Party
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Existing Parties Section -->
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">Manage Parties</h2>
+            <div class="space-y-4 max-h-96 overflow-y-auto">
+                <div th:if="${parties.isEmpty()}">
+                    <p class="text-gray-500">No parties have been added yet.</p>
+                </div>
+                <div th:each="party : ${parties}" class="flex justify-between items-center p-3 bg-gray-50 rounded-md">
+                    <span class="font-semibold text-gray-700" th:text="${party.name}"></span>
+                    <form th:action="@{/admin/party/remove}" method="post">
+                        <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+                        <input type="hidden" name="partyId" th:value="${party.id}" />
+                        <button type="submit" class="text-red-500 hover:text-red-700 font-semibold">Remove</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

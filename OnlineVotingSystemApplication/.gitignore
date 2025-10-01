@@ -1,0 +1,30 @@
+# Maven
+/target/
+/.mvn/
+mvnw
+mvnw.cmd
+
+# IntelliJ
+/.idea/
+*.iml
+/out/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+logs/
+
+# VSCode
+.vscode/
+
+# Optional: don't commit local secrets
+# application.properties
